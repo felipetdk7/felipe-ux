@@ -1,0 +1,139 @@
+# ================================
+# Webflow.engine - Git Ignore
+# ================================
+
+# ============ OS Files ============
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ============ IDE / Editors ============
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains (WebStorm, PhpStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# ============ Dependencies ============
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Bower
+bower_components/
+
+# ============ Build / Dist ============
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vuepress/dist
+
+# ============ Temporary Files ============
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+*.bak
+*.backup
+*~
+
+# ============ Environment ============
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ============ Testing ============
+coverage/
+.nyc_output/
+*.lcov
+
+# ============ Webflow Specific ============
+# Exported Webflow files (if you're syncing)
+webflow-export/
+*.webflow.zip
+
+# ============ Assets (Optional) ============
+# Uncomment if you want to ignore large media files
+# Use Git LFS for large assets instead
+# *.mp4
+# *.mov
+# *.avi
+# *.psd
+# *.ai
+# *.sketch
+
+# But DO track optimized web assets
+!*.webp
+!*.jpg
+!*.jpeg
+!*.png
+!*.svg
+!*.gif
+
+# ============ Documentation Drafts ============
+# Keep final docs, ignore drafts
+*-draft.md
+*-wip.md
+TODO.md
+NOTES.md
+
+# ============ Deployment ============
+.vercel/
+.netlify/
+.firebase/
+
+# ============ Misc ============
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+.stylelintcache
+.grunt
+.lock-wscript
+.node_repl_history
+.yarn-integrity

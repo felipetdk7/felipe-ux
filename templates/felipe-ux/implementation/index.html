@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe UX | Senior Product Designer & Webflow Developer</title>
+    <meta name="description"
+        content="Portfolio of Felipe, a Senior Product Designer specializing in minimalist UIs and conversion-focused Webflow development. Based in Medellín, working globally.">
+    <meta name="keywords"
+        content="Product Design, UI/UX Designer, Webflow Developer, GSAP Animation, Conversion Design, Minimalist Design">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Felipe UX | Senior Product Designer">
+    <meta property="og:description" content="Creating minimalist UIs and memorable UX that converts.">
+    <meta property="og:image" content="https://felipeux.com/og-image.jpg">
+
+    <!-- Schema.org for AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Felipe",
+      "jobTitle": "Senior Product Designer",
+      "url": "https://felipeux.com",
+      "sameAs": [
+        "https://linkedin.com/in/felipeux",
+        "https://instagram.com/felipeux"
+      ],
+      "knowsAbout": ["UI/UX Design", "Webflow Development", "GSAP Animations", "Conversion Rate Optimization"]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+</head>
+
+<body class="is-light">
+
+    <div class="custom-cursor"></div>
+
+    <nav class="nav_component">
+        <div class="padding-global">
+            <div class="container-large">
+                <div class="nav_wrapper">
+                    <a href="index.html" class="nav_brand">
+                        <img src="https://api.dicebear.com/7.x/initials/svg?seed=FUX&backgroundColor=D1510A"
+                            alt="FUX logo" class="nav_logo_img">
+                        <span data-i18n="nav.logo">Felipe.</span>
+                    </a>
+                    <div class="nav_menu">
+                        <a href="index.html" class="nav_link is-active" data-i18n="nav.home">Home</a>
+                        <a href="case-study.html" class="nav_link" data-i18n="nav.work">Work</a>
+                        <a href="about.html" class="nav_link" data-i18n="nav.about">About</a>
+                        <a href="contact.html" class="nav_link" data-i18n="nav.contact">Contact</a>
+                        <div class="lang_switcher">
+                            <span class="lang_btn is-active" data-lang="en">EN</span>
+                            <span class="lang_btn" data-lang="es">ES</span>
+                            <span class="lang_btn" data-lang="ru">RU</span>
+                        </div>
+                    </div>
+                    <button class="nav_menu_btn">
+                        <div class="hamburger_icon">
+                            <span class="hamburger_bar"></span>
+                            <span class="hamburger_bar"></span>
+                            <span class="hamburger_bar"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <header class="section_hero" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="hero_content">
+                        <h1 class="hero_heading reveal-line-by-line">
+                            <span class="line-wrap"><span class="line-content" data-i18n="hero.line1">Hey, I'm <span
+                                        class="italic-serif text-color-gray">(Felipe)</span>,</span></span>
+                            <span class="line-wrap"><span class="line-content" data-i18n="hero.line2">a designer who
+                                    enjoys</span></span>
+                            <span class="line-wrap"><span class="line-content" data-i18n="hero.line3">creating <span
+                                        class="italic-serif text-color-gray">minimalist UIs</span></span></span>
+                            <span class="line-wrap"><span class="line-content" data-i18n="hero.line4">and <span
+                                        class="bold-text">memorable UX.</span></span></span>
+                        </h1>
+                        <div class="hero_cta_wrapper">
+                            <a href="#work" class="button-pill is-black">
+                                <span data-i18n="hero.cta">Let's meet</span>
+                                <span class="icon-arrow">↳</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero_accent_box"></div>
+        </header>
+
+        <!-- Marquee Section -->
+        <div class="marquee_section">
+            <div class="marquee_wrap">
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+                <div class="marquee_text" data-i18n="marquee.text">DESIGN • STRATEGY • UX • UI • </div>
+            </div>
+        </div>
+
+        <!-- Process Section -->
+        <section class="section_process" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="section_header text-align-center">
+                        <p class="section_label text-color-cyan" data-i18n="process.label">My Process</p>
+                        <h2 class="reveal-title" data-i18n="process.title">
+                            How We <span class="italic-serif text-color-gray">Bring Ideas</span>
+                            <span class="bold-text">To Life.</span>
+                        </h2>
+                    </div>
+                    <div class="process_grid">
+                        <div class="process_card">
+                            <span class="process_number">01</span>
+                            <h3 data-i18n="process.step1.title">DEFINE</h3>
+                            <p data-i18n="process.step1.desc">Strategy & Art Direction</p>
+                        </div>
+                        <div class="process_card">
+                            <span class="process_number">02</span>
+                            <h3 data-i18n="process.step2.title">DESIGN</h3>
+                            <p data-i18n="process.step2.desc">UI/UX & Systems</p>
+                        </div>
+                        <div class="process_card">
+                            <span class="process_number">03</span>
+                            <h3 data-i18n="process.step3.title">DEVELOP</h3>
+                            <p data-i18n="process.step3.desc">Webflow & GSAP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Apple-style Zoom Section with Video -->
+        <section class="section_zoom">
+            <div class="zoom_sticky">
+                <h2 class="zoom_title_top" data-i18n="zoom.title.top">SITES THAT</h2>
+                <p class="zoom_subtitle italic-serif" data-i18n="zoom.subtitle">SEO / AOE / CRO</p>
+                <div class="zoom_title_wrap">
+                    <h2 class="zoom_title" data-i18n="zoom.title.main">CONVERT</h2>
+                </div>
+                <!-- Video replaces image -->
+                <video class="zoom_video" autoplay muted loop playsinline>
+                    <source
+                        src="https://v2.cdnpk.net/videvo_files/video/free/2013-08/large_watermarked/hd0097_preview.mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <!-- Work / Case Studies Section -->
+        <section id="work" class="section_work" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="section_header">
+                        <h2 class="reveal-title" data-i18n="work.title">
+                            Selected <span class="italic-serif text-color-gray">Case</span>
+                            <span class="bold-text">Studies.</span>
+                        </h2>
+                    </div>
+                    <div class="work_grid">
+                        <article class="work_item animated-card">
+                            <a href="case-study.html" class="work_image_wrap cursor-active">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                                    alt="UI Design" class="work_image">
+                            </a>
+                            <div class="work_details">
+                                <h3 class="work_title">Fintech Solution</h3>
+                                <p class="work_meta" data-i18n="work.meta.design">Product Design • 2024</p>
+                            </div>
+                        </article>
+                        <article class="work_item animated-card">
+                            <a href="case-study.html" class="work_image_wrap cursor-active">
+                                <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Web Design" class="work_image">
+                            </a>
+                            <div class="work_details">
+                                <h3 class="work_title">Creative Agency</h3>
+                                <p class="work_meta" data-i18n="work.meta.strategy">UX Strategy • 2023</p>
+                            </div>
+                        </article>
+                        <article class="work_item animated-card">
+                            <a href="case-study.html" class="work_image_wrap cursor-active">
+                                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Portfolio" class="work_image">
+                            </a>
+                            <div class="work_details">
+                                <h3 class="work_title">E-Commerce Flow</h3>
+                                <p class="work_meta" data-i18n="work.meta.conversion">Conversion Design • 2024</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section_faq" data-theme="dark">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="section_header text-align-center">
+                        <h2 class="reveal-title" data-i18n="faq.title">
+                            Questions & <span class="italic-serif text-color-gray">Concise</span>
+                            <span class="bold-text">Answers.</span>
+                        </h2>
+                    </div>
+                    <div class="accordion_wrap">
+                        <div class="accordion_item">
+                            <div class="accordion_header">
+                                <h4 data-i18n="faq.q1">Do you do Webflow development only?</h4>
+                                <span class="accordion_icon">+</span>
+                            </div>
+                            <div class="accordion_content">
+                                <p data-i18n="faq.a1">While Webflow is my primary tool for development, I also offer
+                                    design-only services or custom code implementations using GSAP, Three.js, and other
+                                    modern web technologies to push the boundaries of what's possible.</p>
+                            </div>
+                        </div>
+                        <div class="accordion_item">
+                            <div class="accordion_header">
+                                <h4 data-i18n="faq.q2">What is your typical project timeline?</h4>
+                                <span class="accordion_icon">+</span>
+                            </div>
+                            <div class="accordion_content">
+                                <p data-i18n="faq.a2">Timelines vary based on complexity. A standard landing page
+                                    typically takes 2-3 weeks, while a full corporate website can take 6-10 weeks. I
+                                    prioritize quality and animation polish over rushed delivery.</p>
+                            </div>
+                        </div>
+                        <div class="accordion_item">
+                            <div class="accordion_header">
+                                <h4 data-i18n="faq.q3">Can you work with my existing design?</h4>
+                                <span class="accordion_icon">+</span>
+                            </div>
+                            <div class="accordion_content">
+                                <p data-i18n="faq.a3">Absolutely. I specialize in converting Figma/Adobe XD designs into
+                                    pixel-perfect, interactive Webflow sites. I can also perform a "motion audit" to
+                                    suggest animation opportunities for your existing design.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="section_footer" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="footer_top_grid">
+                        <div class="footer_left">
+                            <h2 class="footer_cta_heading" data-i18n="footer.cta">
+                                Let's bring your <br>vision to life <span class="italic-serif text-color-gray">through
+                                    thoughtful</span> design.
+                            </h2>
+                            <div class="footer_form_wrapper">
+                                <a href="contact.html" class="button-pill is-orange">
+                                    <span data-i18n="footer.btn">Get in touch</span>
+                                    <span class="icon-arrow">↳</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer_middle">
+                            <div class="footer_links_col">
+                                <a href="index.html" class="footer_nav_link" data-i18n="nav.home">Home</a>
+                                <a href="about.html" class="footer_nav_link" data-i18n="nav.about">About</a>
+                                <a href="case-study.html" class="footer_nav_link" data-i18n="nav.work">Work</a>
+                                <a href="contact.html" class="footer_nav_link" data-i18n="nav.contact">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_bottom">
+                        <div class="footer_bottom_left">
+                            <a href="#" class="scroll-up-link">Scroll up ↑</a>
+                        </div>
+                        <div class="footer_bottom_right">
+                            <div class="footer_copyright">© 2025 Felipe. All rights reserved.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Text -->
+            <div class="footer_bg_text">Felipe</div>
+        </footer>
+    </main>
+
+    <script src="../animations/scripts/animations.js" defer></script>
+</body>
+
+</html>

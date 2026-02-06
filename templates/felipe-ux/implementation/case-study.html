@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomadBank Case Study | Fintech UI/UX Solution by Felipe</title>
+    <meta name="description"
+        content="Detailed case study of NomadBank's fintech solution. Product design and UI/UX strategy for digital nomads and global banking.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+</head>
+
+<body class="is-light">
+
+    <div class="custom-cursor"></div>
+
+    <nav class="nav_component">
+        <div class="padding-global">
+            <div class="container-large">
+                <div class="nav_wrapper">
+                    <a href="index.html" class="nav_brand">
+                        <img src="https://api.dicebear.com/7.x/initials/svg?seed=FUX&backgroundColor=D1510A"
+                            alt="FUX logo" class="nav_logo_img">
+                        <span data-i18n="nav.logo">Felipe.</span>
+                    </a>
+                    <div class="nav_menu">
+                        <a href="index.html" class="nav_link" data-i18n="nav.home">Home</a>
+                        <a href="case-study.html" class="nav_link is-active" data-i18n="nav.work">Work</a>
+                        <a href="about.html" class="nav_link" data-i18n="nav.about">About</a>
+                        <a href="contact.html" class="nav_link" data-i18n="nav.contact">Contact</a>
+                        <div class="lang_switcher">
+                            <span class="lang_btn is-active" data-lang="en">EN</span>
+                            <span class="lang_btn" data-lang="es">ES</span>
+                            <span class="lang_btn" data-lang="ru">RU</span>
+                        </div>
+                    </div>
+                    <button class="nav_menu_btn">
+                        <div class="hamburger_icon">
+                            <span class="hamburger_bar"></span>
+                            <span class="hamburger_bar"></span>
+                            <span class="hamburger_bar"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <!-- Project Hero -->
+        <header class="section_cs_hero" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="cs_hero_content">
+                        <p class="section_label text-color-orange" data-i18n="cs.label">Product Design • 2024</p>
+                        <h1 class="cs_hero_heading reveal-line-by-line">
+                            <span class="line-wrap"><span class="line-content" data-i18n="cs.title1">Fintech
+                                    Solution</span></span>
+                            <span class="line-wrap"><span class="line-content" data-i18n="cs.title2">for <span
+                                        class="italic-serif text-color-gray">Digital Nomads.</span></span></span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Metadata Bar -->
+        <section class="section_metadata">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="metadata_grid">
+                        <div class="metadata_item">
+                            <p class="metadata_label">CLIENT</p>
+                            <p class="metadata_value">NomadBank</p>
+                        </div>
+                        <div class="metadata_item">
+                            <p class="metadata_label">ROLE</p>
+                            <p class="metadata_value">Lead Product Designer</p>
+                        </div>
+                        <div class="metadata_item">
+                            <p class="metadata_label">SERVICES</p>
+                            <p class="metadata_value">UI/UX, Design System</p>
+                        </div>
+                        <div class="metadata_item">
+                            <p class="metadata_label">DURATION</p>
+                            <p class="metadata_value">4 Months</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Visual -->
+        <section class="section_visual">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="cs_main_image_wrap work_item">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                            alt="NomadBank App Display" class="work_image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Narrative Section: Challenge & Solution -->
+        <section class="section_narrative" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="narrative_grid">
+                        <div class="narrative_sticky_col">
+                            <h2 class="narrative_title" data-i18n="cs.brief.title">The <span
+                                    class="italic-serif text-color-gray">Brief.</span></h2>
+                        </div>
+                        <div class="narrative_content_col">
+                            <div class="narrative_block">
+                                <h4 class="text-color-orange" data-i18n="cs.challenge.label">THE CHALLENGE</h4>
+                                <p data-i18n="cs.challenge.p">Digital nomads face unique financial hurdles: fluctuating
+                                    exchange rates, hidden ATM
+                                    fees, and the need for seamless multi-currency management. NomadBank needed an
+                                    interface that simplified these complexities without losing the security and trust
+                                    users expect from a financial institution.</p>
+                            </div>
+                            <div class="narrative_block">
+                                <h4 class="text-color-orange" data-i18n="cs.solution.label">THE SOLUTION</h4>
+                                <p data-i18n="cs.solution.p">We focused on a "Mobile-First, Currency-Second" approach.
+                                    By prioritizing the user's
+                                    primary currency wallet and creating a one-tap conversion flow, we reduced the
+                                    time-to-transfer by 40%. The design system was built with high-contrast
+                                    accessibility in mind, ensuring clarity even under direct sunlight (a common
+                                    scenario for our users).</p>
+                            </div>
+                            <div class="narrative_stats">
+                                <div class="stat_item">
+                                    <span class="stat_number">+25%</span>
+                                    <span class="stat_label" data-i18n="cs.stat1.label">User Activation</span>
+                                </div>
+                                <div class="stat_item">
+                                    <span class="stat_number">-40%</span>
+                                    <span class="stat_label" data-i18n="cs.stat2.label">Transfer Friction</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section_gallery">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="gallery_layout">
+                        <div class="gallery_item work_item is-full">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop"
+                                alt="Dashboard View" class="work_image">
+                        </div>
+                        <div class="gallery_row">
+                            <div class="gallery_item work_item">
+                                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1000&auto=format&fit=crop"
+                                    alt="Mobile Flow 1" class="work_image">
+                            </div>
+                            <div class="gallery_item work_item">
+                                <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?q=80&w=1000&auto=format&fit=crop"
+                                    alt="Mobile Flow 2" class="work_image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Project Footer -->
+        <section class="section_next_project" data-theme="dark">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="next_project_wrap">
+                        <p class="section_label" data-i18n="cs.next.label">NEXT PROJECT</p>
+                        <a href="case-study.html" class="next_project_link">
+                            <h2 class="next_title">Creative <span class="italic-serif text-color-gray">Agency</span>
+                            </h2>
+                            <span class="icon-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="section_footer" data-theme="light">
+            <div class="padding-global">
+                <div class="container-large">
+                    <div class="footer_top_grid">
+                        <div class="footer_left">
+                            <h2 class="footer_cta_heading" data-i18n="footer.cta">
+                                Let's bring your <br>vision to life <span class="italic-serif text-color-gray">through
+                                    thoughtful</span> design.
+                            </h2>
+                            <div class="footer_form_wrapper">
+                                <a href="contact.html" class="button-pill is-orange">
+                                    <span data-i18n="footer.btn">Get in touch</span>
+                                    <span class="icon-arrow">↳</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer_middle">
+                            <div class="footer_links_col">
+                                <a href="index.html" class="footer_nav_link" data-i18n="nav.home">Home</a>
+                                <a href="about.html" class="footer_nav_link" data-i18n="nav.about">About</a>
+                                <a href="case-study.html" class="footer_nav_link" data-i18n="nav.work">Work</a>
+                                <a href="contact.html" class="footer_nav_link" data-i18n="nav.contact">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_bottom">
+                        <div class="footer_bottom_left">
+                            <a href="#" class="scroll-up-link">Scroll up ↑</a>
+                        </div>
+                        <div class="footer_bottom_right">
+                            <div class="footer_copyright">© 2025 Felipe. All rights reserved.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Text -->
+            <div class="footer_bg_text">Felipe</div>
+        </footer>
+    </main>
+
+    <script src="../animations/scripts/animations.js" defer></script>
+</body>
+
+</html>

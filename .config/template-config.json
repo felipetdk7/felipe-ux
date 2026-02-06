@@ -1,0 +1,59 @@
+{
+    "version": "1.0.0",
+    "templateDefaults": {
+        "structure": {
+            "design": {
+                "references": "Design reference images and mockups",
+                "specifications": "Extracted design specifications",
+                "style-guide": "Generated style guide and design tokens"
+            },
+            "animations": {
+                "scripts": "GSAP animation JavaScript files",
+                "documentation": "Animation documentation and usage guides"
+            },
+            "implementation": {
+                "html": "HTML structure with Client-First naming",
+                "css": "Client-First CSS with design system",
+                "js": "Custom JavaScript and integrations",
+                "assets": "Template-specific assets (images, fonts, etc.)"
+            },
+            "docs": {
+                "README.md": "Template overview and description",
+                "setup-guide.md": "Setup and installation instructions",
+                "deployment.md": "Deployment guide and checklist"
+            }
+        },
+        "skills": {
+            "visual-design-analyzer": {
+                "input": "design/references/",
+                "output": "design/specifications/"
+            },
+            "gsap-master-animator": {
+                "input": "design/specifications/",
+                "output": "animations/scripts/"
+            },
+            "webflow-clientfirst-master": {
+                "input": [
+                    "design/specifications/",
+                    "animations/scripts/"
+                ],
+                "output": "implementation/"
+            },
+            "ai-agent-orchestrator": {
+                "role": "Coordinate all skills and ensure quality"
+            }
+        }
+    },
+    "namingConventions": {
+        "templates": "kebab-case (e.g., agency-website, portfolio-creative)",
+        "files": "kebab-case with extensions",
+        "classes": "Client-First v2 (component_element_modifier)"
+    },
+    "metadata": {
+        "author": "",
+        "created": "",
+        "lastModified": "",
+        "version": "1.0.0",
+        "status": "in-development"
+    }
+}
