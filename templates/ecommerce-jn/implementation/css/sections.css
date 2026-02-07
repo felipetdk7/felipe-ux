@@ -1564,6 +1564,55 @@
 }
 
 /* =========================================
+   ABOUT PAGE
+   ========================================= */
+.about_image-wrapper {
+    overflow: hidden;
+    border-radius: var(--radius--small);
+}
+
+.about_image-wrapper img {
+    transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about_image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.about_list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space--large);
+}
+
+.about_list-item {
+    padding-left: var(--space--medium);
+    border-left: 2px solid var(--color--border);
+}
+
+.about_team-member {
+    display: flex;
+    flex-direction: column;
+}
+
+.about_team-img-wrap {
+    overflow: hidden;
+    border-radius: var(--radius--small);
+    aspect-ratio: 3/4;
+}
+
+.about_team-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about_team-member:hover .about_team-img-wrap img {
+    transform: scale(1.05);
+}
+
+/* =========================================
    CONTACT PAGE
    ========================================= */
 .contact_form {
