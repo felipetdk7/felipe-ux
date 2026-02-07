@@ -98,6 +98,10 @@ ul {
    RELUME & CLIENT-FIRST UTILITIES
    ========================================= */
 
+.main-wrapper {
+    padding-top: var(--header-height);
+}
+
 /* Layout & Containers */
 .page-wrapper {
     position: relative;

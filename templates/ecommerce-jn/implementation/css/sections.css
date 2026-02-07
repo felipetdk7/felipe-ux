@@ -802,6 +802,11 @@
     padding: 0.5rem;
 }
 
+.shop_header {
+    padding-top: var(--space--medium);
+    padding-bottom: var(--space--medium);
+}
+
 .section_shop-grid {
     padding: var(--space--xxlarge) 0 var(--space--xhuge);
 }
