@@ -1,153 +1,278 @@
 /* =========================================
-   CLIENT-FIRST V2 FOUNDATION
+   WEBFLOW ENGINE PROTOCOL
+   Standard: Client-First V2 + Relume
    ========================================= */
 
 :root {
-    /* Colors */
-    --color-bg: #ffffff;
-    --color-text: #000000;
-    --color-text-muted: #666666;
-    --color-border: #e6e6e6;
-    --color-footer-bg: #1a1a1a;
-    --color-surface: #f9f9f9;
+    /* --- Colors (Tokens) --- */
+    --color--white: #ffffff;
+    --color--black: #000000;
+    --color--text-primary: #000000;
+    --color--text-secondary: #666666;
+    --color--border: #e6e6e6;
+    --color--surface: #f9f9f9;
+    --color--accent: #000000;
 
-    /* Typography */
-    --font-main: 'Manrope', sans-serif;
-    --text-h1: clamp(3rem, 8vw, 6rem);
-    --text-h2: clamp(2rem, 5vw, 3.5rem);
-    --text-h3: 1.5rem;
-    --text-body: 1rem;
-    --text-sm: 0.875rem;
+    /* --- Typography (Tokens) --- */
+    --font--main: 'Manrope', sans-serif;
 
-    /* Spacing */
-    --space-sm: 0.5rem;
+    --text-size--h1: clamp(3rem, 8vw, 6rem);
+    --text-size--h2: clamp(2rem, 5vw, 3.5rem);
+    --text-size--h3: 1.5rem;
+    --text-size--medium: 1.125rem;
+    --text-size--body: 1rem;
+    --text-size--small: 0.875rem;
+    --text-size--tiny: 0.75rem;
+
+    /* --- Spacing (Tokens) --- */
+    --space--tiny: 0.25rem;
+    /* 4px */
+    --space--xxsmall: 0.5rem;
     /* 8px */
-    --space-md: 1rem;
+    --space--xsmall: 1rem;
     /* 16px */
-    --space-lg: 1.5rem;
+    --space--small: 1.5rem;
     /* 24px */
-    --space-xl: 2rem;
+    --space--medium: 2rem;
     /* 32px */
-    --space-2xl: 4rem;
+    --space--large: 3rem;
+    /* 48px */
+    --space--xlarge: 4rem;
     /* 64px */
-    --space-3xl: 6rem;
+    --space--xxlarge: 5rem;
+    /* 80px */
+    --space--huge: 6rem;
     /* 96px */
-    --space-4xl: 10rem;
+    --space--xhuge: 10rem;
     /* 160px */
-    --section-padding: 160px;
 
-    /* Container */
-    --container-max: 1440px;
-
-    /* UI */
-    --radius-pill: 100px;
-    --radius-sm: 4px;
+    /* --- UI Tokens --- */
+    --container--large: 1440px;
+    --container--medium: 1120px;
+    --radius--pill: 100px;
+    --radius--small: 4px;
     --header-height: 80px;
 }
 
 /* Base Styles */
-* {
-    margin: 0;
-    padding: 0;
+html {
+    font-size: 100%;
+    scroll-behavior: initial;
+    -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: initial;
-    /* Lenis handles this */
-}
-
 body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-main);
+    background-color: var(--color--white);
+    color: var(--color--text-primary);
+    font-family: var(--font--main);
+    font-size: var(--text-size--body);
     line-height: 1.6;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    margin: 0;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    transition: 0.3s ease;
+    transition: 0.3s;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 ul {
     list-style: none;
-}
-
-img {
-    max-width: 100%;
-    display: block;
+    padding: 0;
+    margin: 0;
 }
 
 /* =========================================
-   UTILITY CLASSES (Client-First)
+   RELUME & CLIENT-FIRST UTILITIES
    ========================================= */
 
+/* Layout & Containers */
 .page-wrapper {
     position: relative;
-    width: 100%;
+    overflow: hidden;
 }
 
-.main-wrapper {
+.padding-global {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.container-large {
     width: 100%;
+    max-width: var(--container--large);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .container {
     width: 100%;
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 5%;
+    max-width: var(--container--large);
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.section-padding {
-    padding-top: var(--section-padding);
-    padding-bottom: var(--section-padding);
+/* Section Spacing */
+.padding-section-large {
+    padding-top: var(--space--xhuge);
+    padding-bottom: var(--space--xhuge);
 }
 
-.flex {
-    display: flex;
+.padding-section-medium {
+    padding-top: var(--space--xlarge);
+    padding-bottom: var(--space--xlarge);
 }
 
-.flex-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.padding-section-small {
+    padding-top: var(--space--large);
+    padding-bottom: var(--space--large);
 }
 
-.flex-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Margin Utilities */
+.margin-bottom {
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
 }
 
-.grid {
-    display: grid;
-    gap: var(--space-lg);
+.margin-top {
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
 }
 
-.uppercase {
-    text-transform: uppercase;
+.margin-xxsmall {
+    margin: var(--space--xxsmall);
+}
+
+.margin-xsmall {
+    margin: var(--space--xsmall);
+}
+
+.margin-small {
+    margin: var(--space--small);
+}
+
+.margin-medium {
+    margin: var(--space--medium);
+}
+
+.margin-large {
+    margin: var(--space--large);
+}
+
+.margin-xlarge {
+    margin: var(--space--xlarge);
+}
+
+/* Margin Directional - Add as needed for actual usage to keep CSS light */
+.margin-bottom-small {
+    margin-bottom: var(--space--small);
+}
+
+.margin-bottom-medium {
+    margin-bottom: var(--space--medium);
+}
+
+.margin-bottom-large {
+    margin-bottom: var(--space--large);
+}
+
+/* Typography Utilities */
+.heading-style-h1 {
+    font-size: var(--text-size--h1);
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.heading-style-h2 {
+    font-size: var(--text-size--h2);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.heading-style-h3 {
+    font-size: var(--text-size--h3);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.text-style-medium {
+    font-size: var(--text-size--medium);
 }
 
 .text-weight-bold {
     font-weight: 700;
 }
 
-.text-weight-medium {
-    font-weight: 500;
+.text-color-muted {
+    color: var(--color--text-secondary);
 }
 
-.text-small {
-    font-size: var(--text-sm);
+.text-upper {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
-.text-muted {
-    color: var(--color-text-muted);
+/* Flex & Grid */
+.flex {
+    display: flex;
 }
 
-/* FOUC Prevention for GSAP */
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.grid-1-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space--medium);
+}
+
+.grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space--medium);
+}
+
+.grid-3-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space--medium);
+}
+
+/* Component Specific Global Helpers */
+.button-group {
+    display: flex;
+    gap: var(--space--xsmall);
+    flex-wrap: wrap;
+}
+
+/* FOUC Prevention */
 [data-animate] {
     opacity: 0;
 }

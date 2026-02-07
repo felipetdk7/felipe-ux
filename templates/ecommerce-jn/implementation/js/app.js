@@ -2,7 +2,48 @@
  * Ecommerce JN - Global App Interactions
  */
 
+/**
+ * WEBFLOW NATIVE SIMULATOR (Only for local preview)
+ * Mimics IX2 interactions that are removed from CSS for native editability.
+ */
+function initWebflowSim() {
+    // 1. Mega Menu Simulation
+    const hasMegamenu = document.querySelector('.has-megamenu');
+    const megamenu = document.querySelector('.megamenu');
+
+    if (hasMegamenu && megamenu) {
+        // Initial state (matches Webflow "Initial State" switch)
+        gsap.set(megamenu, { opacity: 0, y: 20, display: 'none' });
+
+        hasMegamenu.addEventListener('mouseenter', () => {
+            gsap.to(megamenu, {
+                display: 'block',
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                ease: 'power2.out',
+                overwrite: 'auto'
+            });
+        });
+
+        hasMegamenu.addEventListener('mouseleave', () => {
+            gsap.to(megamenu, {
+                opacity: 0,
+                y: 20,
+                duration: 0.3,
+                ease: 'power2.in',
+                overwrite: 'auto',
+                onComplete: () => gsap.set(megamenu, { display: 'none' })
+            });
+        });
+    }
+
+    // 2. Card Hover Simulation (Optional, if removed from CSS)
+    // Add more simulations here as needed
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initWebflowSim();
     initLenis();
     initNavbar();
     initCartDrawer();
