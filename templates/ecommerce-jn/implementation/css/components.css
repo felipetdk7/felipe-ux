@@ -778,3 +778,111 @@
 .drawer.is-open {
     transform: translateX(0);
 }
+
+/* =========================================
+   MOBILE MENU & RESPONSIVE
+   ========================================= */
+
+.navbar_menu-button {
+    display: none;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 6px;
+    z-index: 1002;
+    /* Above modal/overlay */
+    position: relative;
+}
+
+.menu-icon_line {
+    width: 24px;
+    height: 2px;
+    background-color: var(--color--black);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s;
+    transform-origin: center;
+}
+
+@media (max-width: 991px) {
+    .navbar_menu-button {
+        display: flex;
+    }
+
+    .navbar_menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--color--white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: var(--space--xlarge);
+        gap: var(--space--medium);
+
+        /* Initial State Hidden */
+        visibility: hidden;
+        opacity: 0;
+        z-index: 1001;
+        /* Navbar is 1000 */
+        clip-path: circle(0% at top right);
+        /* Circular Reveal */
+        transition: visibility 0s 0.6s, opacity 0.6s;
+        /* CSS fallback */
+    }
+
+    .navbar_menu.is-active {
+        visibility: visible;
+        opacity: 1;
+        transition: visibility 0s, opacity 0.3s;
+    }
+
+    .navbar_item,
+    .navbar_link {
+        width: auto;
+        height: auto;
+    }
+
+    /* Mobile Text Styling */
+    .navbar_link {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        color: var(--color--black);
+        letter-spacing: -0.02em;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .navbar_link.is-revealed {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .navbar_link::after {
+        display: none;
+    }
+
+    /* Hamburger Animation to X */
+    .menu-icon_line.top.is-active {
+        transform: translateY(4px) rotate(45deg);
+    }
+
+    .menu-icon_line.bottom.is-active {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .megamenu {
+        display: none;
+    }
+
+    .navbar_item.has-megamenu:hover .megamenu {
+        display: none;
+    }
+}

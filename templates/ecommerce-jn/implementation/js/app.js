@@ -88,13 +88,81 @@ function initLenis() {
  */
 function initNavbar() {
     const navbar = document.getElementById('navbar');
+    const menuBtn = document.querySelector('.navbar_menu-button');
+    const menu = document.querySelector('.navbar_menu');
 
+    // Scroll Effect
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
         } else {
             navbar.style.boxShadow = 'none';
         }
+    });
+
+    if (!menuBtn || !menu) return;
+
+    const links = menu.querySelectorAll('.navbar_link');
+    const lines = menuBtn.querySelectorAll('.menu-icon_line');
+    let isMenuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+        isMenuOpen = !isMenuOpen;
+
+        if (isMenuOpen) {
+            // OPEN STATE
+            menu.style.visibility = 'visible';
+            gsap.set(menu, { opacity: 1 });
+
+            // 1. Panel Reveal (Circle Effect)
+            gsap.fromTo(menu,
+                { clipPath: 'circle(0% at 100% 0)' },
+                { clipPath: 'circle(150% at 100% 0)', duration: 1, ease: 'expo.out' }
+            );
+
+            // 2. Links Stagger
+            gsap.fromTo(links,
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, delay: 0.1, ease: 'power3.out' }
+            );
+
+            // 3. Hamburger to X
+            gsap.to(lines[0], { y: 4, rotation: 45, duration: 0.4, ease: 'back.out(1.7)' });
+            gsap.to(lines[1], { y: -4, rotation: -45, duration: 0.4, ease: 'back.out(1.7)' });
+
+            document.body.style.overflow = 'hidden';
+            if (window.lenis) window.lenis.stop();
+
+        } else {
+            // CLOSE STATE
+            gsap.to(menu, {
+                clipPath: 'circle(0% at 100% 0)',
+                duration: 0.8,
+                ease: 'expo.inOut',
+                onComplete: () => {
+                    menu.style.visibility = 'hidden';
+                }
+            });
+
+            // Links Fade Out
+            gsap.to(links, { y: -20, opacity: 0, duration: 0.4, stagger: 0.05 });
+
+            // Hamburger Reset
+            gsap.to(lines[0], { y: 0, rotation: 0, duration: 0.4, ease: 'power2.out' });
+            gsap.to(lines[1], { y: 0, rotation: 0, duration: 0.4, ease: 'power2.out' });
+
+            document.body.style.overflow = 'auto';
+            if (window.lenis) window.lenis.start();
+        }
+    });
+
+    // Close on Link Click
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            if (isMenuOpen && window.innerWidth <= 991) {
+                menuBtn.click();
+            }
+        });
     });
 }
 
