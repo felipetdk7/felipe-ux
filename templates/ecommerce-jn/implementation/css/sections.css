@@ -738,3 +738,110 @@
     opacity: 0.6;
     filter: grayscale(0);
 }
+
+/* =========================================
+   SHOP PAGE SECTIONS
+   ========================================= */
+.shop_header {
+    padding-top: calc(var(--header-height) + 4rem);
+    padding-bottom: var(--space--xlarge);
+    border-bottom: 1px solid var(--color--border);
+}
+
+.shop_title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin-bottom: var(--space--medium);
+}
+
+.shop_toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space--medium) 0;
+    position: sticky;
+    top: var(--header-height);
+    background: var(--color--white);
+    z-index: 100;
+    border-bottom: 1px solid var(--color--border);
+}
+
+.shop_filter-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space--xxsmall);
+    font-weight: 600;
+    font-size: var(--text-size--small);
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color--border);
+    border-radius: var(--radius--pill);
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background: transparent;
+}
+
+.shop_filter-trigger:hover {
+    background: var(--color--surface);
+    transform: translateY(-2px);
+}
+
+.shop_results-count {
+    font-size: var(--text-size--small);
+    color: var(--color--text-secondary);
+}
+
+.shop_sort-select {
+    border: none;
+    font-weight: 600;
+    font-size: var(--text-size--small);
+    cursor: pointer;
+    background: transparent;
+    outline: none;
+    padding: 0.5rem;
+}
+
+.section_shop-grid {
+    padding: var(--space--xxlarge) 0 var(--space--xhuge);
+}
+
+.breadcrumb {
+    margin-bottom: var(--space--medium);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color--text-secondary);
+}
+
+.breadcrumb a {
+    color: inherit;
+    transition: 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: var(--color--black);
+}
+
+@media (max-width: 991px) {
+    .shop_title {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .shop_title {
+        font-size: 2.5rem;
+    }
+
+    .shop_toolbar .flex-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .shop_toolbar {
+        position: static;
+    }
+}

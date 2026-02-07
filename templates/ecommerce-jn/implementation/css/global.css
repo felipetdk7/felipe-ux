@@ -225,14 +225,33 @@ ul {
     letter-spacing: 0.1em;
 }
 
+/* Base Utility Overrides */
+.uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
 /* Flex & Grid */
 .flex {
     display: flex;
+    gap: var(--space--medium);
 }
 
 .flex-col {
     display: flex;
     flex-direction: column;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .align-center {
@@ -245,6 +264,20 @@ ul {
 
 .justify-center {
     justify-content: center;
+}
+
+/* Sidebar Helpers */
+.sidebar_divider {
+    height: 40px;
+    border-left: 1px solid var(--color--border);
+    margin: 0 auto;
+}
+
+.sidebar_text-vertical {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 10px;
+    letter-spacing: 0.1em;
 }
 
 .grid-1-col {
