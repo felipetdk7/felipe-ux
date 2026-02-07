@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Ecommerce JN</title>
+    <meta name="description" content="Manage your account, orders, and preferences.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+</head>
+
+<body class="page-wrapper">
+
+    <!-- Social Sidebar -->
+    <aside class="sidebar_socials">
+        <a href="#" class="sidebar_link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg></a>
+        <a href="#" class="sidebar_link" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg></a>
+        <div class="sidebar_divider"></div>
+        <span class="uppercase font-bold sidebar_text-vertical">Account</span>
+    </aside>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="navbar_container container padding-global">
+            <a href="index.html" class="navbar_logo uppercase">Concept</a>
+
+            <nav class="navbar_menu">
+                <a href="shop.html" class="navbar_link">Shop</a>
+                <div class="navbar_item has-megamenu">
+                    <a href="#" class="navbar_link">Collections</a>
+                    <div class="megamenu">
+                        <div class="container megamenu_container padding-global">
+                            <div class="megamenu_grid">
+                                <a href="shop.html" class="megamenu_featured">
+                                    <div class="megamenu_img-wrap">
+                                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&auto=format&fit=crop"
+                                            alt="Headphones">
+                                    </div>
+                                    <h4 class="megamenu_featured-title">Over-Ear Series</h4>
+                                    <p class="text-small text-muted">Acoustic precision redefined.</p>
+                                </a>
+                                <a href="shop.html" class="megamenu_featured">
+                                    <div class="megamenu_img-wrap">
+                                        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=800&auto=format&fit=crop"
+                                            alt="Earbuds">
+                                    </div>
+                                    <h4 class="megamenu_featured-title">Wireless Earbuds</h4>
+                                    <p class="text-small text-muted">Freedom in every note.</p>
+                                </a>
+                                <div class="megamenu_links-col">
+                                    <span class="megamenu_label">Categories</span>
+                                    <div class="megamenu_link-list">
+                                        <a href="shop.html" class="megamenu_link">Limited Editions</a>
+                                        <a href="shop.html" class="megamenu_link">Professional Audio</a>
+                                        <a href="shop.html" class="megamenu_link">Home Studio</a>
+                                        <a href="shop.html" class="megamenu_link">Travel Series</a>
+                                    </div>
+                                </div>
+                                <div class="megamenu_links-col">
+                                    <span class="megamenu_label">Discover</span>
+                                    <div class="megamenu_link-list">
+                                        <a href="#" class="megamenu_link">Performance Guide</a>
+                                        <a href="#" class="megamenu_link">Artist Collaborations</a>
+                                        <a href="#" class="megamenu_link">Sound Engineering</a>
+                                        <a href="#" class="megamenu_link">Sustainability</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="contact.html" class="navbar_link">Contact</a>
+                <a href="product.html" class="navbar_link">Compare</a>
+                <a href="#" class="navbar_link">About</a>
+            </nav>
+
+            <div class="navbar_actions">
+                <button class="navbar_icon" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                </button>
+                <a href="account.html" class="navbar_icon" aria-label="Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+                <a href="cart.html" class="navbar_icon relative" aria-label="Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM17 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                        <path
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+
+        <!-- Account Header -->
+        <header class="shop_header">
+            <div class="container padding-global">
+                <nav class="breadcrumb">
+                    <a href="index.html">Home</a> / <span>My Account</span>
+                </nav>
+                <h1 class="shop_title uppercase">My Account</h1>
+                <p class="text-style-medium text-color-muted" style="max-width: 600px; margin-top: 1.5rem;">Welcome
+                    back, John Doe</p>
+            </div>
+        </header>
+
+        <!-- Account Section -->
+        <section class="section_shop-grid">
+            <div class="container padding-global">
+                <div class="account_layout">
+
+                    <!-- Sidebar Navigation -->
+                    <aside class="account_sidebar">
+                        <nav class="account_nav">
+                            <a href="#" class="account_nav-link active">Dashboard</a>
+                            <a href="#" class="account_nav-link">Orders</a>
+                            <a href="#" class="account_nav-link">Addresses</a>
+                            <a href="#" class="account_nav-link">Account Details</a>
+                            <a href="#" class="account_nav-link">Wishlist</a>
+                            <a href="#" class="account_nav-link">Logout</a>
+                        </nav>
+                    </aside>
+
+                    <!-- Main Content -->
+                    <div class="account_content">
+
+                        <!-- Stats Cards -->
+                        <div class="account_stats">
+                            <div class="stat_card">
+                                <div class="stat_icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="8.5" cy="7" r="4" />
+                                        <polyline points="17 11 19 13 23 9" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="stat_label">Total Orders</p>
+                                    <p class="stat_value">12</p>
+                                </div>
+                            </div>
+                            <div class="stat_card">
+                                <div class="stat_icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                        <line x1="7" y1="7" x2="7.01" y2="7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="stat_label">Wishlist Items</p>
+                                    <p class="stat_value">8</p>
+                                </div>
+                            </div>
+                            <div class="stat_card">
+                                <div class="stat_icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polyline points="12 6 12 12 16 14" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="stat_label">Pending Orders</p>
+                                    <p class="stat_value">2</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Orders -->
+                        <div class="account_section">
+                            <h2 class="uppercase" style="font-size: 1.25rem; margin-bottom: var(--space--large);">Recent
+                                Orders</h2>
+
+                            <div class="order_list">
+                                <!-- Order Item 1 -->
+                                <div class="order_item">
+                                    <div class="order_header">
+                                        <div>
+                                            <p class="order_number">#ORD-2024-001</p>
+                                            <p class="order_date">January 15, 2026</p>
+                                        </div>
+                                        <span class="order_status status-delivered">Delivered</span>
+                                    </div>
+                                    <div class="order_products">
+                                        <div class="order_product">
+                                            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=100&auto=format&fit=crop"
+                                                alt="Product" class="order_product-img">
+                                            <div class="order_product-info">
+                                                <p class="order_product-name">Air Beats Gold Tone</p>
+                                                <p class="order_product-qty">Qty: 1</p>
+                                            </div>
+                                            <p class="order_product-price">$499.00</p>
+                                        </div>
+                                    </div>
+                                    <div class="order_footer">
+                                        <p class="order_total">Total: <strong>$499.00</strong></p>
+                                        <a href="#" class="button button_secondary">View Order</a>
+                                    </div>
+                                </div>
+
+                                <!-- Order Item 2 -->
+                                <div class="order_item">
+                                    <div class="order_header">
+                                        <div>
+                                            <p class="order_number">#ORD-2024-002</p>
+                                            <p class="order_date">January 20, 2026</p>
+                                        </div>
+                                        <span class="order_status status-processing">Processing</span>
+                                    </div>
+                                    <div class="order_products">
+                                        <div class="order_product">
+                                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=100&auto=format&fit=crop"
+                                                alt="Product" class="order_product-img">
+                                            <div class="order_product-info">
+                                                <p class="order_product-name">Flow Harmony</p>
+                                                <p class="order_product-qty">Qty: 1</p>
+                                            </div>
+                                            <p class="order_product-price">$999.00</p>
+                                        </div>
+                                    </div>
+                                    <div class="order_footer">
+                                        <p class="order_total">Total: <strong>$999.00</strong></p>
+                                        <a href="#" class="button button_secondary">View Order</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Details -->
+                        <div class="account_section">
+                            <h2 class="uppercase" style="font-size: 1.25rem; margin-bottom: var(--space--large);">
+                                Account Details</h2>
+
+                            <div class="account_details-grid">
+                                <div class="detail_card">
+                                    <h3 class="detail_title">Personal Information</h3>
+                                    <p class="detail_text">John Doe<br>john.doe@example.com<br>+1 (555) 123-4567</p>
+                                    <a href="#" class="detail_link">Edit</a>
+                                </div>
+                                <div class="detail_card">
+                                    <h3 class="detail_title">Shipping Address</h3>
+                                    <p class="detail_text">123 Main Street<br>New York, NY 10001<br>United States</p>
+                                    <a href="#" class="detail_link">Edit</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="section_footer">
+        <div class="container footer_grid padding-global">
+            <div class="footer_brand">
+                <h3 class="footer_logo uppercase">Concept</h3>
+                <p class="footer_desc">A new era of audio performance. Precision engineered for those who demand the
+                    absolute best in sound and design.</p>
+                <div class="footer_social-list">
+                    <a href="#" class="footer_social-item"><svg width="18" height="18" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />
+                        </svg></a>
+                    <a href="#" class="footer_social-item"><svg width="18" height="18" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer_col-title">Shop</h4>
+                <div class="footer_link-list">
+                    <a href="shop.html" class="footer_link">All Products</a>
+                    <a href="#" class="footer_link">New Arrivals</a>
+                    <a href="#" class="footer_link">Best Sellers</a>
+                    <a href="#" class="footer_link">Collections</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer_col-title">Company</h4>
+                <div class="footer_link-list">
+                    <a href="#" class="footer_link">Our Story</a>
+                    <a href="#" class="footer_link">Journal</a>
+                    <a href="#" class="footer_link">Sustainability</a>
+                    <a href="#" class="footer_link">Careers</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer_col-title">Support</h4>
+                <div class="footer_link-list">
+                    <a href="contact.html" class="footer_link">Contact Us</a>
+                    <a href="#" class="footer_link">Shipping</a>
+                    <a href="#" class="footer_link">Returns</a>
+                    <a href="#" class="footer_link">FAQ</a>
+                </div>
+            </div>
+            <div class="footer_newsletter-box">
+                <h4 class="footer_col-title">Stay in the loop</h4>
+                <p class="footer_desc" style="margin-bottom: 1rem;">Join over 50k audiophiles. Get early access to new
+                    drops.</p>
+                <form class="footer_newsletter-form">
+                    <input type="email" placeholder="Email Address" class="footer_newsletter-input">
+                    <button class="button button_primary btn-footer-invert"
+                        style="padding: 0.6rem 1.2rem; font-size: 12px;">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer_bottom">
+            <div class="footer_bottom-left">
+                <div class="footer_legal-links">
+                    <a href="#" class="footer_legal-link">Privacy Policy</a>
+                    <a href="#" class="footer_legal-link">Terms of Service</a>
+                    <a href="#" class="footer_legal-link">Accessibility</a>
+                </div>
+                <p class="footer_copy">&copy; 2026 Concept Audio Tech. Built for Performance.</p>
+            </div>
+            <div class="footer_utility">
+                <div class="footer_selector-wrap">
+                    <select class="footer_selector">
+                        <option>United States (USD $)</option>
+                        <option>Europe (EUR €)</option>
+                        <option>United Kingdom (GBP £)</option>
+                    </select>
+                </div>
+                <div class="footer_payment-icons">
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="currentColor">
+                        <rect width="32" height="20" rx="2" fill="#222" />
+                    </svg>
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="currentColor">
+                        <rect width="32" height="20" rx="2" fill="#222" />
+                    </svg>
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="currentColor">
+                        <rect width="32" height="20" rx="2" fill="#222" />
+                    </svg>
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="currentColor">
+                        <rect width="32" height="20" rx="2" fill="#222" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>
