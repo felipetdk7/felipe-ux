@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Harmony - Ecommerce JN</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+
+    <style>
+        .pdp_main-wrapper {
+            padding-top: calc(var(--header-height) + 2rem);
+            padding-bottom: 5rem;
+        }
+
+        .pdp_layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Image Gallery */
+        .pdp_gallery-wrapper {
+            position: relative;
+        }
+
+        .pdp_main-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #f7f7f7;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .pdp_featured-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 80px;
+            height: 80px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            line-height: 1.2;
+            padding: 10px;
+        }
+
+        .pdp_thumbnails {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .pdp_thumb {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            cursor: pointer;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .pdp_thumb.is-active {
+            border-color: #000;
+        }
+
+        .pdp_thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Details */
+        .pdp_info {
+            position: sticky;
+            top: calc(var(--header-height) + 2rem);
+        }
+
+        .pdp_heading {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pdp_price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .pdp_price {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .pdp_rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pdp_stars {
+            color: #FFA800;
+            display: flex;
+            gap: 2px;
+        }
+
+        .pdp_description {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+
+        .pdp_option-label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .pdp_swatches {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+        }
+
+        .pdp_swatch {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .pdp_swatch.is-active {
+            border-color: #000;
+            border-width: 2px;
+        }
+
+        .pdp_swatch.is-disabled::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #ddd;
+            transform: rotate(-45deg);
+        }
+
+        /* Stock bar */
+        .pdp_stock-status {
+            margin-bottom: 2rem;
+        }
+
+        .pdp_stock-text {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .pdp_stock-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .pdp_stock-bar-fill {
+            height: 100%;
+            background: #000;
+            width: 30%;
+        }
+
+        /* Accordion */
+        .pdp_accordion {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .pdp_accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        /* Pickup */
+        .pdp_pickup {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .pdp_pickup-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pdp_pickup-icon {
+            color: #4A6E4F;
+        }
+
+        .pdp_pickup-link {
+            text-decoration: underline;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        @media (max-width: 991px) {
+            .pdp_layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .pdp_info {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-wrapper">
+
+    <!-- Social Sidebar -->
+    <aside class="sidebar_socials">
+        <a href="#" class="sidebar_link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg></a>
+        <a href="#" class="sidebar_link" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            </svg></a>
+        <div style="height: 40px; border-left: 1px solid var(--color-border); margin: 0 auto;"></div>
+        <span class="uppercase font-bold"
+            style="writing-mode: vertical-rl; rotate: 180deg; font-size: 10px; letter-spacing: 0.1em;">Get 20%
+            Off</span>
+    </aside>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="navbar_container container">
+            <a href="index.html" class="navbar_logo uppercase">Concept</a>
+            <nav class="navbar_menu">
+                <a href="index.html" class="navbar_link">Shop</a>
+                <a href="#" class="navbar_link">Collections</a>
+                <a href="#" class="navbar_link">Explore</a>
+                <a href="#" class="navbar_link">Compare</a>
+                <a href="#" class="navbar_link">Contact</a>
+            </nav>
+            <div class="navbar_actions">
+                <button class="navbar_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg></button>
+                <button class="navbar_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM17 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                        <path
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17" />
+                    </svg></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper pdp_main-wrapper container">
+        <div class="pdp_layout">
+
+            <!-- Gallery Section -->
+            <div class="pdp_gallery-wrapper">
+                <div class="pdp_main-image">
+                    <div class="pdp_featured-badge">Featured <br> Product</div>
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=1200&auto=format&fit=crop"
+                        alt="Flow Harmony">
+                </div>
+                <div class="pdp_thumbnails">
+                    <div class="pdp_thumb is-active"><img
+                            src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=200&auto=format&fit=crop"
+                            alt="Thumb 1"></div>
+                    <div class="pdp_thumb"><img
+                            src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=200&auto=format&fit=crop"
+                            alt="Thumb 2"></div>
+                    <div class="pdp_thumb"><img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=200&auto=format&fit=crop"
+                            alt="Thumb 3"></div>
+                    <div class="pdp_thumb"><img
+                            src="https://images.unsplash.com/photo-1628202926206-c63a34b1618f?q=80&w=200&auto=format&fit=crop"
+                            alt="Thumb 4"></div>
+                    <div class="pdp_thumb"><img
+                            src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?q=80&w=200&auto=format&fit=crop"
+                            alt="Thumb 5"></div>
+                </div>
+            </div>
+
+            <!-- Content Section -->
+            <div class="pdp_info">
+                <h1 class="pdp_heading">Flow Harmony</h1>
+
+                <div class="pdp_price-row">
+                    <span class="pdp_price">$999.00</span>
+                    <div class="pdp_rating">
+                        <div class="pdp_stars">
+                            ★★★★★
+                        </div>
+                        <span>5.0</span>
+                    </div>
+                </div>
+
+                <p class="pdp_description">
+                    Experience a harmonious blend of premium sound quality and ergonomic design that allows for all-day
+                    comfortable listening.
+                </p>
+
+                <!-- Configuration -->
+                <div class="pdp_options">
+                    <span class="pdp_option-label">Color: <strong>Gold Tone</strong></span>
+                    <div class="pdp_swatches">
+                        <div class="pdp_swatch" style="background: #E5E4E2;"></div>
+                        <div class="pdp_swatch is-disabled" style="background: #D8BFD8;"></div>
+                        <div class="pdp_swatch" style="background: #8B4513;"></div>
+                        <div class="pdp_swatch is-active" style="background: #E6BE8A;"></div>
+                        <div class="pdp_swatch" style="background: #333;"></div>
+                    </div>
+
+                    <!-- More Accessories Accordion -->
+                    <div class="pdp_accordion">
+                        <div class="pdp_accordion-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <path d="M12 8v8M8 12h8" />
+                            </svg>
+                            More accessories
+                        </div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+
+                    <!-- Stock bar -->
+                    <div class="pdp_stock-status">
+                        <p class="pdp_stock-text">Hurry, only 6 items left in stock!</p>
+                        <div class="pdp_stock-bar-bg">
+                            <div class="pdp_stock-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <button class="button button_primary" style="width: 100%; height: 60px; font-size: 1.125rem;">Add to
+                        cart - $999.00</button>
+
+                    <!-- Pickup info -->
+                    <div class="pdp_pickup">
+                        <div class="pdp_pickup-row">
+                            <div class="pdp_pickup-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p style="font-weight: 700; font-size: 14px;">Pickup available at German Warehouse</p>
+                                <p style="font-size: 12px; color: #666;">Usually ready in 24 hours</p>
+                                <a href="#" class="pdp_pickup-link">Check availability at other stores</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Share -->
+                    <div class="flex"
+                        style="gap: 2rem; margin-top: 2rem; align-items: center; justify-content: center; border-top: 1px solid #eee; padding-top: 2rem;">
+                        <span class="text-small text-muted">Share:</span>
+                        <div class="flex" style="gap: 1.5rem;">
+                            <a href="#"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                </svg></a>
+                            <a href="#"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-12.7 12.5S5.2 10.5 5.2 10.5s2 .9 5 0c0 0-3-.5-3-3s1.5-2 3.5-1.5c0 0-2.5-1-1.5-4C9.2 8 13.8 8.8 14 7c0 0-1-2.5 3-1 4 1.5 5 2.5 5 2.5z" />
+                                </svg></a>
+                            <a href="#"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="section_footer">
+        <div class="container text-center">
+            <p class="text-small" style="color: #555;">&copy; 2026 Concept Theme Tech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+/* =========================================
+   CLIENT-FIRST V2 FOUNDATION
+   ========================================= */
+
+:root {
+    /* Colors */
+    --color-bg: #ffffff;
+    --color-text: #000000;
+    --color-text-muted: #666666;
+    --color-border: #e6e6e6;
+    --color-footer-bg: #1a1a1a;
+    --color-surface: #f9f9f9;
+
+    /* Typography */
+    --font-main: 'Manrope', sans-serif;
+    --text-h1: clamp(3rem, 8vw, 6rem);
+    --text-h2: clamp(2rem, 5vw, 3.5rem);
+    --text-h3: 1.5rem;
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+
+    /* Spacing */
+    --space-sm: 0.5rem;
+    /* 8px */
+    --space-md: 1rem;
+    /* 16px */
+    --space-lg: 1.5rem;
+    /* 24px */
+    --space-xl: 2rem;
+    /* 32px */
+    --space-2xl: 4rem;
+    /* 64px */
+    --space-3xl: 6rem;
+    /* 96px */
+    --space-4xl: 10rem;
+    /* 160px */
+    --section-padding: 160px;
+
+    /* Container */
+    --container-max: 1440px;
+
+    /* UI */
+    --radius-pill: 100px;
+    --radius-sm: 4px;
+    --header-height: 80px;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: initial;
+    /* Lenis handles this */
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================================
+   UTILITY CLASSES (Client-First)
+   ========================================= */
+
+.page-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.main-wrapper {
+    width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.text-weight-bold {
+    font-weight: 700;
+}
+
+.text-weight-medium {
+    font-weight: 500;
+}
+
+.text-small {
+    font-size: var(--text-sm);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+/* FOUC Prevention for GSAP */
+[data-animate] {
+    opacity: 0;
+}
+
+body.animations-ready [data-animate] {
+    opacity: 1;
+}
