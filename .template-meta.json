@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "name": "felipe-ux",
+  "description": "Web template created with Webflow.engine",
+  "skills": {
+    "gsap-master-animator": "pending",
+    "ai-agent-orchestrator": "pending",
+    "visual-design-analyzer": "pending",
+    "webflow-clientfirst-master": "pending"
+  },
+  "status": "in-development",
+  "created": "2026-02-06"
+}

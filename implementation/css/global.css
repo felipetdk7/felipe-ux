@@ -1,0 +1,202 @@
+/**
+ * Global Styles - Felipe UX Template
+ * Client-First v2 Inspired
+ */
+
+:root {
+    /* Colors */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-neutral: #F7F7F7;
+    --color-orange: #D1510A;
+    --color-gray: #717171;
+    --color-dark-gray: #1A1A1B;
+    --color-bg: var(--color-white);
+    --color-text: var(--color-black);
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    /* Spacing */
+    --space-unit: 8px;
+    --space-2: calc(var(--space-unit) * 2);
+    --space-4: calc(var(--space-unit) * 4);
+    --space-8: calc(var(--space-unit) * 8);
+    --space-12: calc(var(--space-unit) * 12);
+    --space-16: calc(var(--space-unit) * 16);
+    --space-24: calc(var(--space-unit) * 24);
+    --space-32: calc(var(--space-unit) * 32);
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Theme Classes */
+body.is-dark {
+    --color-bg: var(--color-black);
+    --color-text: var(--color-white);
+}
+
+body.is-light {
+    --color-bg: var(--color-white);
+    --color-text: var(--color-black);
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-black);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+.custom-cursor.is-active {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-orange);
+    mix-blend-mode: normal;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Utilities */
+.padding-global {
+    padding-left: 5vw;
+    padding-right: 5vw;
+}
+
+@media (max-width: 991px) {
+    .padding-global {
+        padding-left: 7vw;
+        padding-right: 7vw;
+    }
+}
+
+@media (max-width: 479px) {
+    .padding-global {
+        padding-left: 8vw;
+        padding-right: 8vw;
+    }
+}
+
+.container-large {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.italic-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.bold-text {
+    font-weight: 700;
+}
+
+.text-color-gray {
+    color: var(--color-gray);
+}
+
+.is-black {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+/* Section Spacing */
+section,
+header,
+footer {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
+@media (max-width: 991px) {
+
+    section,
+    header,
+    footer {
+        padding-top: var(--space-8);
+        padding-bottom: var(--space-8);
+        text-align: center;
+    }
+
+    .section_header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    section,
+    header,
+    footer {
+        padding-top: var(--space-8);
+        padding-bottom: var(--space-8);
+    }
+}
